@@ -58,7 +58,8 @@ fun HostNavigasi(
                 navigateToEditItem = {
                     navController.navigate("${DestinasiEdit.route}/$it")
                 },
-                navigateBack = { navController.navigateUp() }
+                navigateBack = { navController.navigateUp() },
+                navigateToHome = { navController.navigateToHome() }
             )
         }
         composable(
@@ -68,9 +69,18 @@ fun HostNavigasi(
             })
         ) {
             EditSiswaScreen(
-                navigateBack = { navController.navigateUp() },
+                navigateBack = { navController.navigateToHome() },
                 onNavigateUp = { navController.navigateUp() }
             )
         }
+    }
+}
+
+private fun NavHostController.navigateToHome() {
+    navigate(DestinasiHome.route) {
+        popUpTo(DestinasiHome.route) {
+            inclusive = true
+        }
+        launchSingleTop = true
     }
 }

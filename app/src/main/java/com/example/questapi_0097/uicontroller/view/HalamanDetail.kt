@@ -46,6 +46,7 @@ import kotlinx.coroutines.launch
 fun DetailSiswaScreen(
     navigateToEditItem: (Int) -> Unit,
     navigateBack: () -> Unit,
+    navigateToHome: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -84,7 +85,7 @@ fun DetailSiswaScreen(
             onDelete = {
                 coroutineScope.launch {
                     if (viewModel.hapusSatuSiswa()) {
-                        navigateBack()
+                        navigateToHome()
                     } else {
                         deleteFailed = true
                     }
