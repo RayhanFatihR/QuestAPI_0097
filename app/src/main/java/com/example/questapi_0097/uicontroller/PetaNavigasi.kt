@@ -3,13 +3,17 @@ package com.example.questapi_0097.uicontroller
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.mydatasiswa.uicontroller.route.DestinasiEntry
-import com.example.mydatasiswa.uicontroller.route.DestinasiHome
-import com.example.mydatasiswa.view.EntrySiswaScreen
-import com.example.mydatasiswa.view.HomeScreen
+import androidx.navigation.navArgument
+import com.example.questapi_0097.uicontroller.route.DestinasiDetail
+import com.example.questapi_0097.uicontroller.route.DestinasiEntry
+import com.example.questapi_0097.uicontroller.route.DestinasiHome
+import com.example.questapi_0097.uicontroller.view.DetailSiswaScreen
+import com.example.questapi_0097.uicontroller.view.EntrySiswaScreen
+import com.example.questapi_0097.uicontroller.view.HomeScreen
 
 @Composable
 fun DataSiswaApp(
@@ -31,12 +35,26 @@ fun HostNavigasi(
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
-                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) }
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/$it")
+                }
             )
         }
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
-                navigateBack = { navController.navigate(DestinasiHome.route) }
+                navigateBack = { navController.navigateUp() }
+            )
+        }
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailSiswaScreen(
+                navigateToEditItem = {},
+                navigateBack = { navController.navigateUp() }
             )
         }
     }
