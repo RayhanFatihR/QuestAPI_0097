@@ -41,6 +41,63 @@ import com.example.questapi_0097.uicontroller.viewmodel.PenyediaViewModel
 import com.example.questapi_0097.uicontroller.viewmodel.StatusUIDetail
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DetailSiswaScreen(
+    navigateToEditItem: (Int) -> Unit,
+    navigateBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    val coroutineScope = rememberCoroutineScope()
+    var deleteFailed by rememberSaveable { mutableStateOf(false) }
+    Scaffold(
+        topBar = {
+            SiswaTopAppBar(
+                title = stringResource(DestinasiDetail.titleRes),
+                canNavigateBack = true,
+                navigateUp = navigateBack
+            )
+        },
+        floatingActionButton = {
+            val detail = viewModel.statusUIDetail
+            FloatingActionButton(
+                onClick = {
+                    if (detail is StatusUIDetail.Success) {
+                        navigateToEditItem(detail.satusiswa.id)
+                    }
+                },
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.padding(dimensionResource(R.dimen.padding_large))
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = stringResource(R.string.update)
+                )
+            }
+        },
+        modifier = modifier
+    ) { innerPadding ->
+        BodyDetailDataSiswa(
+            statusUIDetail = viewModel.statusUIDetail,
+            onRetry = viewModel::getSatuSiswa,
+            onDelete = {
+                coroutineScope.launch {
+                    if (viewModel.hapusSatuSiswa()) {
+                        navigateBack()
+                    } else {
+                        deleteFailed = true
+                    }
+                }
+            },
+            deleteFailed = deleteFailed,
+            modifier = Modifier
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+        )
+    }
+}
+
 @Composable
 private fun BodyDetailDataSiswa(
     statusUIDetail: StatusUIDetail,
