@@ -2,4 +2,22 @@
     <string name="app_name">QuestAPI_0097</string>
     <string name="detail_siswa">Detail Siswa</string>
     <string name="edit_siswa">Edit Siswa</string>
+    <string name="update">Edit data siswa</string>
+    <string name="delete">Hapus</string>
+    <string name="nama1">Nama</string>
+    <string name="alamat1">Alamat</string>
+    <string name="telpon1">Telepon</string>
+    <string name="attention">Perhatian</string>
+    <string name="tanya">Apakah Anda yakin ingin menghapus data siswa ini?</string>
+    <string name="no">Tidak</string>
+    <string name="yes">Ya</string>
+    <string name="entry_siswa">Tambah Siswa</string>
+    <string name="btn_submit">Simpan</string>
+    <string name="nama">Nama</string>
+    <string name="alamat">Alamat</string>
+    <string name="telpon">Telepon</string>
+    <string name="required_field">Semua bidang wajib diisi.</string>
+    <string name="back">Kembali</string>
+    <string name="gagal">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="retry">Coba lagi</string>
 </resources>
