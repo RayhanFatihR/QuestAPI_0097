@@ -44,4 +44,12 @@ class DetailViewModel(
             }
         }
     }
+
+    suspend fun hapusSatuSiswa(): Boolean = try {
+        repositoryDataSiswa.hapusSatuSiswa(idSiswa).isSuccessful
+    } catch (e: IOException) {
+        false
+    } catch (e: HttpException) {
+        false
+    }
 }
