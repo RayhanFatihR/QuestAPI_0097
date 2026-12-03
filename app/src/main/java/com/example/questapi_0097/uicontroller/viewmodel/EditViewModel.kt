@@ -60,4 +60,19 @@ class EditViewModel(
         with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
+
+    suspend fun editSatuSiswa(): Boolean {
+        if (!validasiInput()) return false
+
+        return try {
+            repositoryDataSiswa.editSatuSiswa(
+                idSiswa,
+                uiStateSiswa.detailSiswa.toDataSiswa()
+            ).isSuccessful
+        } catch (e: IOException) {
+            false
+        } catch (e: HttpException) {
+            false
+        }
+    }
 }
