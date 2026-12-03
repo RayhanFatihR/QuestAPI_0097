@@ -1,7 +1,7 @@
 package com.example.questapi_0097.repositori
 
 import android.app.Application
-import com.example.mydatasiswa.apiservice.ServiceApiSiswa
+import com.example.questapi_0097.apiservice.ServiceApiSiswa
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
